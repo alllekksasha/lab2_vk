@@ -1,179 +1,208 @@
-<?xml version="1.0" encoding="utf-8"?>
-<mxfile host="app.diagrams.net" type="device" compressed="false">
+<mxfile host="app.diagrams.net" compressed="false" pages="2">
   <diagram id="pickup-cdc" name="Архитектура CDC">
-    <mxGraphModel dx="1360" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1360" pageHeight="720" background="#F7FAFD">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1360" pageHeight="720" background="#F7FAFD" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="heading" value="История заказов самовывоза" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=35;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="38" width="1250" height="48" as="geometry" />
+        <mxCell id="heading" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=35;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;" value="История заказов самовывоза" vertex="1">
+          <mxGeometry height="48" width="1250" x="55" y="38" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="PostgreSQL → Debezium → Kafka → Flink → Iceberg → Trino" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=18;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="88" width="1250" height="27" as="geometry" />
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=18;fontColor=#4D6275;fontStyle=0;fontFamily=Times New Roman;" value="PostgreSQL → Debezium → Kafka → Flink → Iceberg → Trino" vertex="1">
+          <mxGeometry height="27" width="1250" x="55" y="88" as="geometry" />
         </mxCell>
-        <mxCell id="orders" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;PostgreSQL&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;public.pickup_orders&lt;br&gt;Статус и пункт выдачи&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#E8F2FE;strokeColor=#7199CE;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="145" width="260" height="94" as="geometry" />
+        <mxCell id="orders" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cce5ff;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;PostgreSQL&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;color: light-dark(rgb(77, 98, 117), rgb(140, 158, 174)); background-color: transparent;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;public.pickup_orders&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;color: light-dark(rgb(77, 98, 117), rgb(140, 158, 174)); background-color: transparent;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Статус и пункт выдачи&lt;/font&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="55" y="145" as="geometry" />
         </mxCell>
-        <mxCell id="debezium" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Debezium&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Коннектор pickup-orders&lt;br&gt;Снимок и логический WAL&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#E8F2FE;strokeColor=#7199CE;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="385" y="145" width="260" height="94" as="geometry" />
+        <mxCell id="debezium" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cce5ff;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Debezium&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Коннектор pickup-orders&lt;br&gt;Снимок и логический WAL&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="385" y="145" as="geometry" />
         </mxCell>
-        <mxCell id="kafka" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Kafka&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;delivery.public.pickup_orders&lt;br&gt;Ключ записи · order_id&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#E8F2FE;strokeColor=#7199CE;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="715" y="145" width="260" height="94" as="geometry" />
+        <mxCell id="kafka" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cce5ff;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Kafka&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;delivery.public.pickup_orders&lt;br&gt;Ключ записи · order_id&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="715" y="145" as="geometry" />
         </mxCell>
-        <mxCell id="flink" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Apache Flink&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Потоковая задача Bronze&lt;br&gt;Контрольные точки каждые 20 с&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#DFF4F0;strokeColor=#4A9D8A;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1045" y="145" width="260" height="94" as="geometry" />
+        <mxCell id="flink" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cdeb8b;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Apache Flink&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: &amp;quot;Times New Roman&amp;quot;; color: light-dark(rgb(77, 98, 117), rgb(140, 158, 174)); background-color: transparent;&quot;&gt;Потоковая задача Bronze&lt;/span&gt;&lt;/div&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Контрольные точки каждые 20 с&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="1045" y="145" as="geometry" />
         </mxCell>
-        <mxCell id="reader" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Trino · чтение&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Запрос состояния на дату&lt;br&gt;Фильтр по интервалу&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=#A7B6C7;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="335" width="260" height="94" as="geometry" />
+        <mxCell id="reader" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=#A7B6C7;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Trino · чтение&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Запрос состояния на дату&lt;br&gt;Фильтр по интервалу&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="55" y="335" as="geometry" />
         </mxCell>
-        <mxCell id="silver" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Iceberg · Silver&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;pickup_order_history&lt;br&gt;Версии статуса и пункта выдачи&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="385" y="335" width="260" height="94" as="geometry" />
+        <mxCell id="silver" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Iceberg · Silver&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;pickup_order_history&lt;br&gt;Версии статуса и пункта выдачи&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="385" y="335" as="geometry" />
         </mxCell>
-        <mxCell id="builder" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Trino · пересборка&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;SQL каждые 2 минуты&lt;br&gt;Полная пересборка SCD Type 2&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#DFF4F0;strokeColor=#4A9D8A;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="715" y="335" width="260" height="94" as="geometry" />
+        <mxCell id="builder" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cdeb8b;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Trino · пересборка&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;SQL каждые 2 минуты&lt;br&gt;Полная пересборка SCD Type 2&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="715" y="335" as="geometry" />
         </mxCell>
-        <mxCell id="bronze" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Iceberg · Bronze&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;pickup_orders_cdc&lt;br&gt;Сырой JSON и поля событий&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1045" y="335" width="260" height="94" as="geometry" />
+        <mxCell id="bronze" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Iceberg · Bronze&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;pickup_orders_cdc&lt;br&gt;Сырой JSON и поля событий&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="1045" y="335" as="geometry" />
         </mxCell>
-        <mxCell id="support" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Служба поддержки&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Состояние и пункт выдачи&lt;br&gt;перед отменой заказа&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=#A7B6C7;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="535" width="260" height="94" as="geometry" />
+        <mxCell id="support" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFFFFF;strokeColor=#A7B6C7;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Служба поддержки&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Состояние и пункт выдачи&lt;br&gt;перед отменой заказа&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="55" y="535" as="geometry" />
         </mxCell>
-        <mxCell id="catalog-db" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;PostgreSQL&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;catalog-db&lt;br&gt;Состояние REST-каталога&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="385" y="535" width="260" height="94" as="geometry" />
+        <mxCell id="catalog-db" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;PostgreSQL&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;catalog-db&lt;br&gt;Состояние REST-каталога&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="385" y="535" as="geometry" />
         </mxCell>
-        <mxCell id="lakekeeper" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;Lakekeeper&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Iceberg REST Catalog&lt;br&gt;Warehouse delivery&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="715" y="535" width="260" height="94" as="geometry" />
+        <mxCell id="lakekeeper" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Lakekeeper&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Iceberg REST Catalog&lt;br&gt;Warehouse delivery&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="715" y="535" as="geometry" />
         </mxCell>
-        <mxCell id="minio" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;MinIO&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Файлы Bronze и Silver&lt;br&gt;Контрольные точки Flink&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1045" y="535" width="260" height="94" as="geometry" />
+        <mxCell id="minio" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;text-align: center; font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;MinIO&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-family: &amp;quot;Times New Roman&amp;quot;; color: light-dark(rgb(77, 98, 117), rgb(140, 158, 174)); background-color: transparent;&quot;&gt;Файлы Bronze и Silver&lt;/span&gt;&lt;/div&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Контрольные точки Flink&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="94" width="260" x="1045" y="535" as="geometry" />
         </mxCell>
-        <mxCell id="wal" value="pgoutput" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="orders" target="debezium">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="wal" edge="1" parent="1" source="orders" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="debezium" value="pgoutput">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="publish" value="CDC JSON" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="debezium" target="kafka">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="publish" edge="1" parent="1" source="debezium" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="kafka" value="CDC JSON">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="read-kafka" value="сообщения" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="kafka" target="flink">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="read-kafka" edge="1" parent="1" source="kafka" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="flink" value="сообщения">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="append" value="append в Iceberg" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="flink" target="bronze">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="59" y="0" as="offset" /></mxGeometry>
+        <mxCell id="append" edge="1" parent="1" source="flink" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="bronze" value="append в Iceberg">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="59" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="read-bronze" value="снимок" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="bronze" target="builder">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="read-bronze" edge="1" parent="1" source="bronze" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="builder" value="снимок">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="replace" value="замена" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="builder" target="silver">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="replace" edge="1" parent="1" source="builder" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="silver" value="замена">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="read-silver" value="версии" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="silver" target="reader">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="read-silver" edge="1" parent="1" source="silver" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="reader" value="версии">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="answer" value="SQL-ответ" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="reader" target="support">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="40" y="25" as="offset" /></mxGeometry>
+        <mxCell id="answer" edge="1" parent="1" source="reader" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="support" value="SQL-ответ">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="25" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="storage-io" value="S3 / Parquet" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="bronze" target="minio">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="52" y="0" as="offset" /></mxGeometry>
+        <mxCell id="storage-io" edge="1" parent="1" source="bronze" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=0;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="minio" value="S3 / Parquet">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="52" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="read-catalog" value="REST · чтение" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0.77;exitY=1;exitPerimeter=0;entryX=0.18;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="reader" target="lakekeeper">
-          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="255.2" y="485" /><mxPoint x="761.8" y="485" /></Array><mxPoint x="0" y="-14" as="offset" /></mxGeometry>
+        <mxCell id="read-catalog" edge="1" parent="1" source="reader" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0.77;exitY=1;exitPerimeter=0;entryX=0.18;entryY=0;entryPerimeter=0;" target="lakekeeper" value="REST · чтение">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+            <Array as="points">
+              <mxPoint x="255.2" y="485" />
+              <mxPoint x="761.8" y="485" />
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="publish-catalog" value="REST · запись" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="builder" target="lakekeeper">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="54" y="0" as="offset" /></mxGeometry>
+        <mxCell id="publish-catalog" edge="1" parent="1" source="builder" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="lakekeeper" value="REST · запись">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="54" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="catalog-store" value="SQL" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" edge="1" parent="1" source="lakekeeper" target="catalog-db">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-15" as="offset" /></mxGeometry>
+        <mxCell id="catalog-store" edge="1" parent="1" source="lakekeeper" style="edgeStyle=none;html=1;rounded=0;strokeColor=#4F687F;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;" target="catalog-db" value="SQL">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="source-key" value="" style="rounded=1;arcSize=25;fillColor=#E8F2FE;strokeColor=#7199CE;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="670" width="15" height="15" as="geometry" />
+        <mxCell id="source-key" parent="1" style="rounded=1;arcSize=25;fillColor=#cce5ff;strokeColor=#36393d;fontFamily=Segoe UI;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="55" y="670" as="geometry" />
         </mxCell>
-        <mxCell id="source-key-label" value="Источник и доставка" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="78" y="665" width="218" height="25" as="geometry" />
+        <mxCell id="source-key-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Источник и доставка" vertex="1">
+          <mxGeometry height="25" width="218" x="78" y="665" as="geometry" />
         </mxCell>
-        <mxCell id="process-key" value="" style="rounded=1;arcSize=25;fillColor=#DFF4F0;strokeColor=#4A9D8A;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="280" y="670" width="15" height="15" as="geometry" />
+        <mxCell id="process-key" parent="1" style="rounded=1;arcSize=25;fillColor=#cdeb8b;strokeColor=#36393d;fontFamily=Segoe UI;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="280" y="670" as="geometry" />
         </mxCell>
-        <mxCell id="process-key-label" value="Обработка" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="303" y="665" width="218" height="25" as="geometry" />
+        <mxCell id="process-key-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Обработка" vertex="1">
+          <mxGeometry height="25" width="218" x="303" y="665" as="geometry" />
         </mxCell>
-        <mxCell id="storage-key" value="" style="rounded=1;arcSize=25;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="467" y="670" width="15" height="15" as="geometry" />
+        <mxCell id="storage-key" parent="1" style="rounded=1;arcSize=25;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="467" y="670" as="geometry" />
         </mxCell>
-        <mxCell id="storage-key-label" value="Таблицы и хранилище" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="490" y="665" width="218" height="25" as="geometry" />
+        <mxCell id="storage-key-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Таблицы и хранилище" vertex="1">
+          <mxGeometry height="25" width="218" x="490" y="665" as="geometry" />
         </mxCell>
-        <mxCell id="usage-key" value="" style="rounded=1;arcSize=25;fillColor=#FFFFFF;strokeColor=#A7B6C7;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="720" y="670" width="15" height="15" as="geometry" />
+        <mxCell id="usage-key" parent="1" style="rounded=1;arcSize=25;fillColor=#FFFFFF;strokeColor=#A7B6C7;fontFamily=Segoe UI;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="720" y="670" as="geometry" />
         </mxCell>
-        <mxCell id="usage-key-label" value="Доступ и потребитель" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="743" y="665" width="218" height="25" as="geometry" />
+        <mxCell id="usage-key-label" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Доступ и потребитель" vertex="1">
+          <mxGeometry height="25" width="218" x="743" y="665" as="geometry" />
         </mxCell>
-        <mxCell id="rest-key" value="" style="line;strokeWidth=1.5;dashed=1;strokeColor=#4F687F;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1000" y="670" width="20" height="15" as="geometry" />
+        <mxCell id="rest-key" parent="1" style="line;strokeWidth=1.5;dashed=1;strokeColor=#4F687F;fontFamily=Segoe UI;" value="" vertex="1">
+          <mxGeometry height="15" width="20" x="1000" y="670" as="geometry" />
         </mxCell>
-        <mxCell id="rest-desc" value="Служебный доступ" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1027" y="665" width="247" height="25" as="geometry" />
+        <mxCell id="rest-desc" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=14;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Служебный доступ" vertex="1">
+          <mxGeometry height="25" width="247" x="1027" y="665" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram id="pickup-order" name="История заказа 42017">
-    <mxGraphModel dx="1360" dy="425" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1360" pageHeight="425" background="#F7FAFD">
+    <mxGraphModel dx="1288" dy="713" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="425" background="#F7FAFD" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="heading" value="Заказ 42017 · четыре версии SCD Type 2" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=34;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="30" width="1250" height="47" as="geometry" />
+        <mxCell id="heading" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=34;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;" value="Заказ 42017 · четыре версии SCD Type 2" vertex="1">
+          <mxGeometry height="47" width="1250" x="55" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="6 апреля 2026 года · время UTC" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=18;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="83" width="1250" height="27" as="geometry" />
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=18;fontColor=#4D6275;fontStyle=0;fontFamily=Times New Roman;" value="6 апреля 2026 года · время UTC" vertex="1">
+          <mxGeometry height="27" width="1250" x="55" y="83" as="geometry" />
         </mxCell>
-        <mxCell id="new-time" value="08:00" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="132" width="299" height="25" as="geometry" />
+        <mxCell id="new-time" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;" value="08:00" vertex="1">
+          <mxGeometry height="25" width="299" x="55" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="new-event" value="Строка начального снимка" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="162" width="299" height="25" as="geometry" />
+        <mxCell id="new-event" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Строка начального снимка" vertex="1">
+          <mxGeometry height="25" width="299" x="55" y="162" as="geometry" />
         </mxCell>
-        <mxCell id="new" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;NEW&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;P-07 · открыт заказ&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#E8F2FE;strokeColor=#7199CE;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="196" width="299" height="76" as="geometry" />
+        <mxCell id="new" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fontFamily=Segoe UI;roundedPerimeter=0;fillColor=#cce5ff;strokeColor=#36393d;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;NEW&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;P-07 · открыт заказ&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="299" x="50" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="packing-time" value="08:15" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="372" y="132" width="299" height="25" as="geometry" />
+        <mxCell id="packing-time" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;" value="08:15" vertex="1">
+          <mxGeometry height="25" width="299" x="372" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="packing-event" value="Начало сборки" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="372" y="162" width="299" height="25" as="geometry" />
+        <mxCell id="packing-event" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Начало сборки" vertex="1">
+          <mxGeometry height="25" width="299" x="372" y="162" as="geometry" />
         </mxCell>
-        <mxCell id="packing" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;PACKING&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;P-07 · заказ собирают&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#DFF4F0;strokeColor=#4A9D8A;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="372" y="196" width="299" height="76" as="geometry" />
+        <mxCell id="packing" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cdeb8b;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;PACKING&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;P-07 · заказ собирают&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="299" x="372" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="moved-time" value="08:22" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="689" y="132" width="299" height="25" as="geometry" />
+        <mxCell id="moved-time" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;" value="08:22" vertex="1">
+          <mxGeometry height="25" width="299" x="689" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="moved-event" value="Смена пункта выдачи" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="689" y="162" width="299" height="25" as="geometry" />
+        <mxCell id="moved-event" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Смена пункта выдачи" vertex="1">
+          <mxGeometry height="25" width="299" x="689" y="162" as="geometry" />
         </mxCell>
-        <mxCell id="moved" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;PACKING&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;P-12 · заказ собирают&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#DFF4F0;strokeColor=#4A9D8A;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="689" y="196" width="299" height="76" as="geometry" />
+        <mxCell id="moved" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cdeb8b;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;PACKING&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;P-12 · заказ собирают&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="299" x="689" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="cancelled-time" value="08:40" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1006" y="132" width="299" height="25" as="geometry" />
+        <mxCell id="cancelled-time" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=21;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;" value="08:40" vertex="1">
+          <mxGeometry height="25" width="299" x="1006" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="cancelled-event" value="Отмена заказа" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1006" y="162" width="299" height="25" as="geometry" />
+        <mxCell id="cancelled-event" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" value="Отмена заказа" vertex="1">
+          <mxGeometry height="25" width="299" x="1006" y="162" as="geometry" />
         </mxCell>
-        <mxCell id="cancelled" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;CANCELLED&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;P-12 · открытый интервал&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#FFF2D9;strokeColor=#C49342;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="1006" y="196" width="299" height="76" as="geometry" />
+        <mxCell id="cancelled" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#ffcc99;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;CANCELLED&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;P-12 · открытый интервал&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76" width="299" x="1006" y="196" as="geometry" />
         </mxCell>
-        <mxCell id="lookup" value="&lt;div style=&quot;font-weight:bold;color:#17304A;font-size:21px&quot;&gt;08:39:59 UTC&lt;/div&gt;&lt;div style=&quot;color:#4D6275;font-size:14px&quot;&gt;Перед отменой · PACKING / P-12&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#EDF0FC;strokeColor=#8797CA;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="670" y="330" width="337" height="67" as="geometry" />
+        <mxCell id="lookup" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;strokeWidth=1.4;fillColor=#cce5ff;strokeColor=#36393d;fontFamily=Segoe UI;" value="&lt;div style=&quot;font-weight: bold; color: rgb(23, 48, 74); font-size: 21px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;08:39:59 UTC&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;color: rgb(77, 98, 117); font-size: 14px;&quot;&gt;&lt;font face=&quot;Times New Roman&quot;&gt;Перед отменой · PACKING / P-12&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="67" width="337" x="670" y="330" as="geometry" />
         </mxCell>
-        <mxCell id="lookup-mark" value="срез на момент" style="edgeStyle=none;html=1;rounded=0;strokeColor=#6458A0;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="lookup" target="moved">
-          <mxGeometry relative="1" as="geometry"><mxPoint x="58" y="0" as="offset" /></mxGeometry>
+        <mxCell id="lookup-mark" edge="1" parent="1" source="lookup" style="edgeStyle=none;html=1;rounded=0;strokeColor=#6458A0;strokeWidth=1.6;endArrow=block;endFill=1;endSize=7;fontColor=#4D6275;fontSize=12;fontFamily=Segoe UI;labelBackgroundColor=#F7FAFD;dashed=1;dashPattern=5 4;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" target="moved" value="срез на момент">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="58" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="rule" value="Интервал [valid_from, valid_to)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=19;fontColor=#17304A;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="341" width="575" height="25" as="geometry" />
+        <mxCell id="rule" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=19;fontColor=#17304A;fontStyle=1;fontFamily=Times New Roman;fillColor=none;" value="Интервал [valid_from, valid_to)" vertex="1">
+          <mxGeometry height="25" width="575" x="55" y="341" as="geometry" />
         </mxCell>
-        <mxCell id="detail" value="Начало включено. В 08:40 действует версия CANCELLED." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
-          <mxGeometry x="55" y="371" width="575" height="24" as="geometry" />
+        <mxCell id="detail" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;fontSize=15;fontColor=#4D6275;fontStyle=0;fontFamily=Times New Roman;" value="Начало включено. В 08:40 действует версия CANCELLED." vertex="1">
+          <mxGeometry height="24" width="575" x="55" y="371" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
